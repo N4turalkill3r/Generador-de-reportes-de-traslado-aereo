@@ -6,7 +6,7 @@
  * IMPORTANTE: cada vez que cambies un archivo de la app, sube el número de
  * VERSION_CACHE para que los celulares descarguen la versión nueva.
  */
-const VERSION_CACHE = 'traslado-v3';
+const VERSION_CACHE = 'traslado-v4';
 
 // Lista de archivos de la app (rutas relativas a esta carpeta).
 const ARCHIVOS = [

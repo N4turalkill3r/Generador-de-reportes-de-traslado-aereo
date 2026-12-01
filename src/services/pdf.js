@@ -255,6 +255,9 @@ function bloquePaciente(ctx, caso) {
   fila(ctx, [par('Diagnóstico:', p.diagnostico)]);
   fila(ctx, [par('Número de ticket:', p.ticket)]);
   fila(ctx, [par('Peso del paciente:', p.peso)]);
+  fila(ctx, [par('Hospital que refiere:', p.hospitalRefiere)]);
+  fila(ctx, [par('Hospital receptor:', p.hospitalReceptor)]);
+  fila(ctx, [par('Punto de despacho / Punto de intervención:', p.puntoIntervencion)]);
 
   const tripulacion = [
     par('Capitán:', t.capitan), par('Médico:', t.medico), par('Médico especialista:', t.medicoEspecialista),

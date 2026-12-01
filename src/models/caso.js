@@ -51,7 +51,8 @@ export function crearCaso(ahora) {
       fecha: ahora,
       bosem: BOSEM_POR_DEFECTO,
       nombre: '', edad: { valor: '', unidad: 'anios' }, diagnostico: '',
-      ticket: '', peso: '', reportaA: ''
+      ticket: '', peso: '', reportaA: '',
+      hospitalRefiere: '', hospitalReceptor: '', puntoIntervencion: ''
     },
     tripulacion: { capitan: '', medico: '', medicoEspecialista: '', tem: '', aem: '' },
     // Hallazgo inicial: lo encontrado en el paciente (no tiene hora, no cambia con los estados).

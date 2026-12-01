@@ -17,6 +17,22 @@ import {
 export function renderPaciente(caso, contenedor) {
   const p = caso.paciente;
   const hl = caso.hallazgo;
+  const camposAsistencia = h('div', { class: 'rejilla' });
+
+  function actualizarCamposAsistencia(asistencia = hl.asistencia) {
+    if (asistencia === 'Interhospitalaria') {
+      reemplazar(camposAsistencia,
+        campoTexto({ etiqueta: 'Hospital que refiere', obj: p, clave: 'hospitalRefiere' }),
+        campoTexto({ etiqueta: 'Hospital receptor', obj: p, clave: 'hospitalReceptor' })
+      );
+    } else if (asistencia === 'Domiciliar') {
+      reemplazar(camposAsistencia,
+        campoTexto({ etiqueta: 'Punto de despacho / Punto de intervención', obj: p, clave: 'puntoIntervencion', placeholder: 'Ej. Dirección del incidente' })
+      );
+    } else {
+      reemplazar(camposAsistencia);
+    }
+  }
 
   // ---- Signos del hallazgo (se necesita para refrescar la PAM al cambiar la edad) ----
   const camposSignos = crearCamposSignos(hl.signos, () => p.edad);
@@ -34,7 +50,8 @@ export function renderPaciente(caso, contenedor) {
     campoTexto({ etiqueta: 'Diagnóstico', obj: p, clave: 'diagnostico' }),
     campoTexto({ etiqueta: 'Número de ticket', obj: p, clave: 'ticket', placeholder: 'Ej. 20092026TR0013' }),
     campoTexto({ etiqueta: 'Peso del paciente', obj: p, clave: 'peso', placeholder: 'Ej. 16 kg peso por edad' }),
-    campoTexto({ etiqueta: 'Nombre y cargo de la persona a quien se reporta', obj: p, clave: 'reportaA' })
+    campoTexto({ etiqueta: 'Nombre y cargo de la persona a quien se reporta', obj: p, clave: 'reportaA' }),
+    camposAsistencia
   );
 
   const t = caso.tripulacion;
@@ -53,7 +70,7 @@ export function renderPaciente(caso, contenedor) {
     camposSignos,
     h('div', { class: 'rejilla', style: 'margin-top:8px' },
       campoSelect({ etiqueta: 'Condición', obj: hl, clave: 'condicion', opciones: CONDICION }),
-      campoSelect({ etiqueta: 'Asistencia', obj: hl, clave: 'asistencia', opciones: ASISTENCIA })
+      campoSelect({ etiqueta: 'Asistencia', obj: hl, clave: 'asistencia', opciones: ASISTENCIA, alCambiar: actualizarCamposAsistencia })
     )
   );
 
@@ -113,6 +130,7 @@ export function renderPaciente(caso, contenedor) {
     tarjetaPaciente, tarjetaTripulacion, tarjetaSignos, tarjetaVentilacion,
     tarjetaVias, tarjetaBolos, tarjetaInfusiones
   );
+  actualizarCamposAsistencia();
 }
 
 /**
