@@ -10,7 +10,7 @@ import { JUNTAS } from '../config/constantes.js';
 import { uid } from '../models/caso.js';
 import { nombreArchivo } from '../services/nombreArchivo.js';
 import { generarPDF } from '../services/pdf.js';
-import { guardarAhora, persistir } from '../services/store.js';
+import { guardarAhora, persistir, nuevoCaso } from '../services/store.js';
 
 /**
  * Genera el PDF del caso y lo descarga. Si falta el número de asistencia lo pregunta.
@@ -123,6 +123,20 @@ export function renderReporte(caso, contenedor, acciones) {
       onclick: async () => {
         caso.guardado = true;
         await guardarAhora();
+        abrirModal({
+          titulo: 'Registro guardado',
+          contenido: h('p', { class: 'texto-suave' }, 'El registro quedó guardado en el historial. Puede iniciar un nuevo ingreso para otro paciente.'),
+          botones: [
+            { texto: 'Ahora no' },
+            {
+              texto: '＋ Nuevo paciente', clase: 'primario',
+              accion: async () => {
+                await nuevoCaso();
+                acciones.irACaso();
+              }
+            }
+          ]
+        });
         acciones.irAHistorial();
       }
     }, 'Guardar registro')

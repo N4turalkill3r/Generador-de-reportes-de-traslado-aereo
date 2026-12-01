@@ -5,13 +5,13 @@
  */
 import { FOTO_LADO_MAXIMO, FOTO_CALIDAD_JPEG } from '../config/constantes.js';
 
-/** Abre la cámara y devuelve un Blob, o null si el usuario cancela. */
-export function tomarFoto() {
+/** Abre cámara o selector de imágenes y devuelve un Blob, o null si se cancela. */
+export function tomarFoto(usarCamara = true) {
   return new Promise((resolver) => {
     const input = document.createElement('input');
     input.type = 'file';
     input.accept = 'image/*';
-    input.setAttribute('capture', 'environment');
+    if (usarCamara) input.setAttribute('capture', 'environment');
     input.style.display = 'none';
     document.body.appendChild(input);
 

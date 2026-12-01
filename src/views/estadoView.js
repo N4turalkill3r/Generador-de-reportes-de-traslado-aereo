@@ -136,13 +136,8 @@ export function renderEstado(caso, estadoId, contenedor, acciones) {
       : h('div', { class: 'vacio' }, 'Sin fotos en este estado.'),
     h('button', {
       class: 'btn ancho', type: 'button',
-      onclick: async () => {
-        const blob = await tomarFoto();
-        if (!blob) return;
-        est.fotos.push({ id: uid(), hora: ahora(), blob });
-        refrescar();
-      }
-    }, '📷 Tomar foto')
+      onclick: () => elegirFoto()
+    }, 'Tomar o subir foto')
   );
 
   // ---------- Nuevo estado ----------
@@ -169,6 +164,30 @@ export function renderEstado(caso, estadoId, contenedor, acciones) {
   }
 
   reemplazar(contenedor, cabecera, tarjetaSignos, tarjetaMeds, tarjetaHistoria, tarjetaFotos, tarjetaCambio);
+
+  // =====================================================================
+  //  Fotos
+  // =====================================================================
+
+  /** Permite elegir cámara o una imagen existente desde el dispositivo. */
+  function elegirFoto() {
+    abrirModal({
+      titulo: 'Agregar foto',
+      contenido: h('p', { class: 'texto-suave' }, 'Elija tomar una foto ahora o seleccionar una imagen del dispositivo. La hora se registra al capturar o seleccionar la imagen.'),
+      botones: [
+        { texto: 'Cancelar' },
+        { texto: 'Tomar foto', clase: 'primario', accion: () => guardarFoto(true) },
+        { texto: 'Subir foto', accion: () => guardarFoto(false) }
+      ]
+    });
+  }
+
+  async function guardarFoto(usarcamera) {
+    const blob = await tomarFoto(usarcamera);
+    if (!blob) return;
+    est.fotos.push({ id: uid(), hora: ahora(), blob });
+    refrescar();
+  }
 
   // =====================================================================
   //  Formularios (se abren en una hoja inferior)

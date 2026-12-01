@@ -21,12 +21,12 @@ export function renderCaso(contenedor, acciones) {
   if (!caso) {
     contenedor.replaceChildren(
       h('section', { class: 'tarjeta', style: 'text-align:center;margin-top:24px' },
-        h('h2', {}, 'Nuevo traslado'),
-        h('p', { class: 'texto-suave' }, 'Inicie un caso para registrar signos vitales, medicamentos y estados con la hora del dispositivo.'),
+        h('h2', {}, 'Nuevo paciente'),
+        h('p', { class: 'texto-suave' }, 'Inicie un registro para ingresar los datos del paciente, signos vitales y eventos del traslado.'),
         h('button', {
           class: 'btn primario ancho', type: 'button',
           onclick: async () => { await nuevoCaso(); acciones.redibujar(); }
-        }, '＋ Nuevo caso'))
+        }, '＋ Nuevo paciente'))
     );
     return;
   }
@@ -48,7 +48,7 @@ export function renderCaso(contenedor, acciones) {
   contenedor.replaceChildren(crearPestanas(items, activa, irA), cuerpo);
 
   if (activa === 'paciente') renderPaciente(caso, cuerpo);
-  else if (activa === 'reporte') renderReporte(caso, cuerpo, { irAHistorial: acciones.irAHistorial });
+  else if (activa === 'reporte') renderReporte(caso, cuerpo, { irAHistorial: acciones.irAHistorial, irACaso: acciones.irACaso });
   else renderEstado(caso, activa, cuerpo, { irAEstado: irA, irAReporte: () => irA('reporte') });
 
   acciones.actualizarEncabezado();
